@@ -1,0 +1,66 @@
+#include <stdio.h>
+#include <stdlib.h>
+#define INF INT_MAX
+
+
+int main(){
+    
+    return 0;
+}
+
+int Djkastra(int** grafo, int visitado[], int V, int E, int distancia[], int comeco){
+    for(int i = 0; i < V; i++){
+        distancia[i] = INF;
+        visitado[i] = 0;
+    }
+    distancia[comeco] = 0;
+    for(int i = 0; i < V; i++){
+        int u = -1;
+        int menor_dist = INF;
+
+        for(int j = 0; j < E; j++){
+            if(!visitado[j] && distancia[i] < menor_dist){
+                menor_dist = distancia[i];
+                u = j;  
+            }
+        }
+        if(u == -1 || u == E - 1) break;
+
+        visitado[u] = 1;
+
+        for(int v = 0; v < V; v++){
+            if(u < E && v != u+1) continue;
+            if(!visitado[v] && grafo[u][v] != INF && distancia[u] + grafo[u][v] < distancia[v]){
+                distancia[v] = distancia[u] + grafo[u][v];
+            }
+        }
+    }
+    return distancia[E-1];
+}
+
+int** RetornaMatriz(int num_vert){
+    int** Matriz = malloc(num_vert*sizeof(int*));
+    for(int i = 0; i < num_vert; i++){
+        Matriz[i] = malloc(num_vert*sizeof(int));
+    }
+
+    for(int k = 0; k < num_vert; k++){
+        for(int j = 0; j < num_vert; k++){
+            Matriz[k][j] = INF;
+        }
+    }
+    return Matriz;
+}
+
+void LiberarMatriz(int** matriz, int num_vert){
+    for(int i = 0; i < num_vert; i++){
+        free(matriz[i]);
+    }
+    free(matriz);
+}
+
+int** InserirGrafo(int** matriz, int partida, int destino, int peso){
+    matriz[partida][destino] = peso;
+    matriz[destino][partida] = peso;
+    return matriz;
+}
